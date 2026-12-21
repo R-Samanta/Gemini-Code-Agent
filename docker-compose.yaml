@@ -1,0 +1,23 @@
+services:
+  gemini-coder:
+    build: .
+    container_name: gemini-coding-workspace
+    image: gemini-coding-agent:latest
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - HOME=/workspace
+    volumes:
+      - ./:/workspace/host_src:ro
+      - ./agent_codes:/workspace/agent_codes:rw
+    tmpfs:
+      - /workspace:rw,exec,nosuid,size=512m
+      - /tmp:rw,noexec,nosuid,size=256m
+    working_dir: /workspace
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    entrypoint: ["/bin/bash", "-c"]
+    command: ["python /workspace/host_src/agent.py; exec /bin/bash"]

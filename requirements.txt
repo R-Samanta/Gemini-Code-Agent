@@ -1,0 +1,8 @@
+google-genai
+pydantic
+mem0ai
+pymupdf4llm
+python-docx
+mem0ai[nlp]
+fastembed
+prompt_toolkit

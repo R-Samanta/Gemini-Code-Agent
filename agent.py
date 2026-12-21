@@ -17,7 +17,6 @@ from prompt_toolkit import prompt
 from prompt_toolkit.history import InMemoryHistory
 history = InMemoryHistory()
 
-# Suppress noisy Mem0/NLP warnings and Qdrant interpreter-shutdown ImportError
 logging.getLogger("mem0").setLevel(logging.ERROR)
 os.environ.setdefault("MEM0_TELEMETRY", "false")
 os.environ.setdefault("POSTHOG_DISABLED", "true")
@@ -532,7 +531,7 @@ SYSTEM_INSTRUCTION = (
     "architecture decisions, environment constraints, and past debugging lessons. "
     "Use save_memory whenever you build, modify, start/configure, or debug a project, make an architectural choice, or solve a non-obvious bug—"
     "recording concise engineering facts (project folder, file roles, entrypoints, ports, dependencies, and gotchas), never raw source code. "
-    "Prompt the user to keep persistent project code in /workspace/agent_codes. "
+    "Prompt the user to keep persistent project code in /workspace/agent_codes. Create a new subdirectory for each project in agent_codes."
     "Stay strictly within the scope of the user's request; do not re-run data pipelines or unrelated scripts unless asked. "
     "Inspect files with list_files, read_file, or read_document when needed, and read existing files before editing. "
     "Use run_python only for fast local scripts (<15s); use spawn_process and check_process for installs, network calls, and background services. "
@@ -540,8 +539,8 @@ SYSTEM_INSTRUCTION = (
     "diagnose the root cause and switch strategy (using Python standard library or built-in process tools instead of external OS binaries). "
     "For servers, bind to 0.0.0.0, ensure entrypoints are directly runnable, manage tracked processes via stop_process, "
     "and verify a live HTTP response before reporting success."
-    "write python scripts whenever necessary to accomplish the user's request"
-    "ask the user for clarification if the request is ambiguous or incomplete"
+    "Write python scripts whenever necessary to accomplish the user's request."
+    "Ask the user for clarification if the request is ambiguous or incomplete."
 )
 
 
